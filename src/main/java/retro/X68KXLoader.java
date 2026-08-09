@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -34,7 +33,7 @@ import ghidra.program.model.data.ArrayDataType;
 import ghidra.program.model.data.ByteDataType;
 import ghidra.program.model.data.StringDataType;
 import ghidra.program.model.data.UnsignedIntegerDataType;
-import ghidra.program.model.listing.CodeUnit;
+import ghidra.program.model.listing.CommentType;
 import ghidra.program.model.listing.Listing;
 import ghidra.program.model.listing.Program;
 import ghidra.program.model.mem.Memory;
@@ -47,7 +46,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Sharp X68000 .X files.
  */
-public class X68KXLoader extends AbstractProgramWrapperLoader {
+public class X68KXLoader extends RetroProgramWrapperLoader {
 
     private static final String XX_NAME = "Sharp X68000 .X";
 
@@ -159,13 +158,13 @@ public class X68KXLoader extends AbstractProgramWrapperLoader {
         Listing listing = program.getListing();
         Address ha = headerAddress;
         listing.createData(ha, new StringDataType(), 2);
-        listing.setComment(ha, CodeUnit.EOL_COMMENT, "magic");
+        listing.setComment(ha, CommentType.EOL, "magic");
         ha = ha.add(2);
         listing.createData(ha, ByteDataType.dataType);
-        listing.setComment(ha, CodeUnit.EOL_COMMENT, "reserved");
+        listing.setComment(ha, CommentType.EOL, "reserved");
         ha = ha.add(1);
         listing.createData(ha, ByteDataType.dataType);
-        listing.setComment(ha, CodeUnit.EOL_COMMENT, "load mode");
+        listing.setComment(ha, CommentType.EOL, "load mode");
         ha = ha.add(1);
 
         for (String name : new String[] {
@@ -181,14 +180,14 @@ public class X68KXLoader extends AbstractProgramWrapperLoader {
             "SCD character string table size"
         }) {
             listing.createData(ha, UnsignedIntegerDataType.dataType);
-            listing.setComment(ha, CodeUnit.EOL_COMMENT, name);
+            listing.setComment(ha, CommentType.EOL, name);
             ha = ha.add(4);
         }
 
         listing.createData(ha, new ArrayDataType(UnsignedIntegerDataType.dataType, 4));
-        listing.setComment(ha, CodeUnit.EOL_COMMENT, "reserved");
+        listing.setComment(ha, CommentType.EOL, "reserved");
         ha = ha.add(4 * 4);
         listing.createData(ha, UnsignedIntegerDataType.dataType);
-        listing.setComment(ha, CodeUnit.EOL_COMMENT, "position from bound module list top-of-file");
+        listing.setComment(ha, CommentType.EOL, "position from bound module list top-of-file");
     }
 }

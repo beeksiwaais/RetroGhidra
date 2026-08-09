@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -40,7 +39,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Atari ST executable files.
  */
-public class AtariStLoader extends AbstractProgramWrapperLoader {
+public class AtariStLoader extends RetroProgramWrapperLoader {
 
     // normal extensions: .prg (executable program), .tos (TOS program), .ttp (TOS program that takes parameters)
     // other extensions: .app (multiTOS application), .ovl ("recovery executable"? probably overlay), .acc (desk accessory)

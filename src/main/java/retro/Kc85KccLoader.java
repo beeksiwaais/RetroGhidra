@@ -24,7 +24,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -38,7 +37,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for the KC 85 .kcc file format.
  */
-public class Kc85KccLoader extends AbstractProgramWrapperLoader {
+public class Kc85KccLoader extends RetroProgramWrapperLoader {
 
     private static final String KCC_NAME = "KC 85 .kcc";
     private static final int KCC_NAME_LEN = 16;

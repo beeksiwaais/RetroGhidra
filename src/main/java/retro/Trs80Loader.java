@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
@@ -40,7 +39,7 @@ import ghidra.util.task.TaskMonitor;
  *
  * TODO: /REL files too?
  */
-public class Trs80Loader extends AbstractProgramWrapperLoader {
+public class Trs80Loader extends RetroProgramWrapperLoader {
 
     private static final String TRS_NAME = "TRS-80 /CMD";
     private static final int TRS_TYPE_OBJECT_CODE = 0x01;    // "object code" (load block) - aka "data"

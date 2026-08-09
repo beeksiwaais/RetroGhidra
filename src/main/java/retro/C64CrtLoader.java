@@ -24,7 +24,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -38,7 +37,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Commodore 64 .CRT cartridge files.
  */
-public class C64CrtLoader extends AbstractProgramWrapperLoader {
+public class C64CrtLoader extends RetroProgramWrapperLoader {
 
     private static final String CRT_NAME = "Commodore 64 Cartridge (CRT)";
     private static final String CRT_MAGIC = "C64 CARTRIDGE   ";

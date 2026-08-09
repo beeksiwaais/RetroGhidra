@@ -22,7 +22,6 @@ import ghidra.app.util.MemoryBlockUtils;
 import ghidra.app.util.Option;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
@@ -39,7 +38,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Atari 2600 cartridge images
  */
-public class Atari2600Loader extends AbstractProgramWrapperLoader {
+public class Atari2600Loader extends RetroProgramWrapperLoader {
 
     private static final String VCS_NAME = "Atari 2600";
     private static final int VCS_RESET_VECTOR = 0xfffc;

@@ -36,11 +36,10 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.bin.InputStreamByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.address.AddressSpace;
-import ghidra.program.model.listing.CodeUnit;
+import ghidra.program.model.listing.CommentType;
 import ghidra.program.model.listing.Program;
 import ghidra.util.Msg;
 import ghidra.util.exception.CancelledException;
@@ -49,7 +48,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading TI-99/4A RPK cartridge files.
  */
-public class Ti994RpkLoader extends AbstractProgramWrapperLoader {
+public class Ti994RpkLoader extends RetroProgramWrapperLoader {
 
     private static final String RPK_NAME = "TI-99/4A RPK";
     private static final String RPK_EXTENSION = ".rpk";
@@ -151,7 +150,7 @@ public class Ti994RpkLoader extends AbstractProgramWrapperLoader {
             Ti994LoaderHelper.appendComment(
                 program.getListing(),
                 program.getAddressFactory().getDefaultAddressSpace().getAddress(RPK_LOAD_ADDRESS),
-                CodeUnit.PRE_COMMENT, formattedXml
+                CommentType.PRE, formattedXml
             );
 
             NodeList pcbs = doc.getElementsByTagName("pcb");
@@ -233,7 +232,7 @@ public class Ti994RpkLoader extends AbstractProgramWrapperLoader {
                         Ti994LoaderHelper.appendComment(
                             program.getListing(),
                             loadAddress,
-                            CodeUnit.PRE_COMMENT, binTypeComment
+                            CommentType.PRE, binTypeComment
                         );
                         Ti994LoaderHelper.loadAndComment(
                             program,

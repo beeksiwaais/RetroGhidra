@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -33,7 +32,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for processing Sharp X68000 .Z files.
  */
-public class X68KZLoader extends AbstractProgramWrapperLoader {
+public class X68KZLoader extends RetroProgramWrapperLoader {
 
     private static final String XZ_NAME = "Sharp X68000 .Z";
     private static final int XZ_MAGIC_1 = 0x601a;

@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
@@ -37,7 +36,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Exidy Sorcerer Snapshot (SNP) files.
  */
-public class ExidySnpLoader extends AbstractProgramWrapperLoader {
+public class ExidySnpLoader extends RetroProgramWrapperLoader {
 
     private static final String SNP_NAME = "Exidy Sorcerer Snapshot (SNP)";
     private static final long SNP_LENGTH = 28 + 64 * 1024;

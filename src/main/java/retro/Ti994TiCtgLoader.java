@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.listing.Program;
 import ghidra.util.exception.CancelledException;
@@ -31,7 +30,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading TI-99/4A .ctg cartridge files.
  */
-public class Ti994TiCtgLoader extends AbstractProgramWrapperLoader {
+public class Ti994TiCtgLoader extends RetroProgramWrapperLoader {
 
     private static final String CTG_NAME = "TI-99/4A CTG";
     private static final String CTG_EXTENSION = ".ctg";

@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -36,7 +35,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Tandy Color Computer .CCC cartridge files.
  */
-public class CocoCccLoader extends AbstractProgramWrapperLoader {
+public class CocoCccLoader extends RetroProgramWrapperLoader {
 
     private static final String CCC_NAME = "Tandy Coco Cartridge (CCC)";
     private static final String CCC_EXTENSION = ".ccc";

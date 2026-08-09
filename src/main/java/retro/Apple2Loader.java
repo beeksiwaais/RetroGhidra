@@ -23,7 +23,6 @@ import ghidra.app.util.MemoryBlockUtils;
 import ghidra.app.util.Option;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.formats.gfilesystem.FileSystemService;
 import ghidra.formats.gfilesystem.GFile;
@@ -41,7 +40,7 @@ import ghidra.util.task.TaskMonitor;
 /**
 * A {@link Loader} for loading Apple II files from RetroGhidra {@link FileSystem}s.
 */
-public class Apple2Loader extends AbstractProgramWrapperLoader {
+public class Apple2Loader extends RetroProgramWrapperLoader {
 
     private static final String AII_NAME = "Apple II";
     // FSRLs call these "protocols" but FileSystems call them "types"

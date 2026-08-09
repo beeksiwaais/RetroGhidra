@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
@@ -40,7 +39,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Classic Macintosh resource forks.
  */
-public class ClassicMacResourceForkLoader extends AbstractProgramWrapperLoader {
+public class ClassicMacResourceForkLoader extends RetroProgramWrapperLoader {
 
     private static final String RSRC_NAME = "Classic Macintosh Resource Fork";
     private static final int RSRC_HEADER_LEN = 16;

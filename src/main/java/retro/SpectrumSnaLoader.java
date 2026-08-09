@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
@@ -39,7 +38,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Sinclair ZX Spectrum Snapshot (SNA) files.
  */
-public class SpectrumSnaLoader extends AbstractProgramWrapperLoader {
+public class SpectrumSnaLoader extends RetroProgramWrapperLoader {
 
     private static final String ZX_SNA_NAME = "Sinclair ZX Spectrum Snapshot (SNA)";
     private static final long ZX_SNA_LENGTH_48K = 27 + 48 * 1024;

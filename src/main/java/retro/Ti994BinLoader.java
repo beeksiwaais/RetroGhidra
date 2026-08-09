@@ -23,11 +23,10 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.Address;
-import ghidra.program.model.listing.CodeUnit;
+import ghidra.program.model.listing.CommentType;
 import ghidra.program.model.listing.Program;
 import ghidra.program.model.mem.Memory;
 import ghidra.util.Msg;
@@ -37,7 +36,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading TI-99/4A .bin files with no FIAD (V9T9) or TIFILES (XMODEM) headers.
  */
-public class Ti994BinLoader extends AbstractProgramWrapperLoader {
+public class Ti994BinLoader extends RetroProgramWrapperLoader {
 
     private static enum BinExtType {
         CPU_CARTRIDGE_ROM,
@@ -197,7 +196,7 @@ public class Ti994BinLoader extends AbstractProgramWrapperLoader {
                     break;
             }
             initialComment += "\nHas GRAM Kracker header: " + (hasGramKrackerHeader ? "yes" : "no");
-            program.getListing().setComment(loadAddress, CodeUnit.PRE_COMMENT, initialComment);
+            program.getListing().setComment(loadAddress, CommentType.PRE, initialComment);
 
             Ti994LoaderHelper.loadAndComment(program, loadAddress, provider, startOffset, log);
         } catch (Exception e) {

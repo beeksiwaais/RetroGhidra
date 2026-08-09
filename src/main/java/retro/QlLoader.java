@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -43,7 +42,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Sinclair QL QDOS executable files.
  */
-public class QlLoader extends AbstractProgramWrapperLoader {
+public class QlLoader extends RetroProgramWrapperLoader {
 
     private static final String QDOS_NAME = "Sinclair QL QDOS";
     private static final int QDOS_OFF_SIG = 6;

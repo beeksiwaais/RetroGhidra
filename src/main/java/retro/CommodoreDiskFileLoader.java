@@ -23,7 +23,6 @@ import ghidra.app.util.MemoryBlockUtils;
 import ghidra.app.util.Option;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.formats.gfilesystem.FileSystemService;
 import ghidra.formats.gfilesystem.GFile;
@@ -46,7 +45,7 @@ import retro.CommodoreD80FileSystem;
 /**
 * A {@link Loader} for loading files from RetroGhidra Commodore disk {@link FileSystem}s such as .D80.
 */
-public class CommodoreDiskFileLoader extends AbstractProgramWrapperLoader {
+public class CommodoreDiskFileLoader extends RetroProgramWrapperLoader {
 
     private static final String NAME = "Commodore Disk File";
     // FSRLs call these "protocols" but FileSystems call them "types"

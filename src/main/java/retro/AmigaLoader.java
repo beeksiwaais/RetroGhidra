@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -33,7 +32,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Amiga "Hunk" format files.
  */
-public class AmigaLoader extends AbstractProgramWrapperLoader {
+public class AmigaLoader extends RetroProgramWrapperLoader {
 
     private static final String AMIGA_NAME = "Amiga Hunk";
 

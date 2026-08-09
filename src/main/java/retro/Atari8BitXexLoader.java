@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.database.mem.FileBytes;
 import ghidra.program.model.address.AddressSpace;
@@ -40,7 +39,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for processing Atari 8-bit .XEX files.
  */
-public class Atari8BitXexLoader extends AbstractProgramWrapperLoader {
+public class Atari8BitXexLoader extends RetroProgramWrapperLoader {
 
     private static final String XEX_NAME = "Atari 8-bit program (XEX)";
     private static final String XEX_EXTENSION = ".xex";

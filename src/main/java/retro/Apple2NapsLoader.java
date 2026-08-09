@@ -22,7 +22,6 @@ import ghidra.app.util.MemoryBlockUtils;
 import ghidra.app.util.Option;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -35,7 +34,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Apple II files with NAPS (NuLib2 attribute preservation strings).
  */
-public class Apple2NapsLoader extends AbstractProgramWrapperLoader {
+public class Apple2NapsLoader extends RetroProgramWrapperLoader {
 
     private static final String NAPS_NAME = "Apple II binary with NAPS";
 

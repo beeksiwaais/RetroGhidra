@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
 import ghidra.program.model.listing.Program;
@@ -32,7 +31,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Agon Light MOS .bin files.
  */
-public class AgonMosBinLoader extends AbstractProgramWrapperLoader {
+public class AgonMosBinLoader extends RetroProgramWrapperLoader {
 
     private static final String MOS_NAME = "Agon Light MOS .bin";
     private static final int MOS_HEADER_OFFSET = 0x40;

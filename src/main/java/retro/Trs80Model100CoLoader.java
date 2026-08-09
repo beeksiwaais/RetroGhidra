@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -35,7 +34,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading the TRS-80 Model 100 .co files.
  */
-public class Trs80Model100CoLoader extends AbstractProgramWrapperLoader {
+public class Trs80Model100CoLoader extends RetroProgramWrapperLoader {
 
     private static final String CO_NAME = "TRS-80 Model 100 .co";
     private static final String CO_EXTENSION = ".co";

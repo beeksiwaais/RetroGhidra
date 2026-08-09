@@ -23,11 +23,10 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
-import ghidra.program.model.listing.CodeUnit;
+import ghidra.program.model.listing.CommentType;
 import ghidra.program.model.listing.Program;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.symbol.SymbolTable;
@@ -45,7 +44,7 @@ import ghidra.util.task.TaskMonitor;
  * It's hard to know which should be supported in the same loader.
  * So for now starting with the one used in the "Matrix Rain" YouTube video: https://github.com/bchiha/Ready-Z80/tree/main/17-TI-84_Programming
  */
-public class Ti83fLoader extends AbstractProgramWrapperLoader {
+public class Ti83fLoader extends RetroProgramWrapperLoader {
 
     private static final String TI83F_NAME = "TI .8xp";
     private static final String TI83F_MAGIC = "**TI83F*";
@@ -139,7 +138,7 @@ public class Ti83fLoader extends AbstractProgramWrapperLoader {
         Address startAddress = program.getAddressFactory().getDefaultAddressSpace().getAddress(TI83F_START_ADDRESS);
         SymbolTable st = program.getSymbolTable();
 
-        program.getListing().setComment(startAddress, CodeUnit.PRE_COMMENT, "Name: " + variableName + "\n" + "Comment: " + comment);
+        program.getListing().setComment(startAddress, CommentType.PRE, "Name: " + variableName + "\n" + "Comment: " + comment);
 
         try {
             program.getMemory().createInitializedBlock(

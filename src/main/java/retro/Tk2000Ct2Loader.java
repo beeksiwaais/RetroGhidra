@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
 import ghidra.program.model.listing.Program;
@@ -32,7 +31,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading TK 2000 / Microprofessor II .ct2 tape files.
  */
-public class Tk2000Ct2Loader extends AbstractProgramWrapperLoader {
+public class Tk2000Ct2Loader extends RetroProgramWrapperLoader {
 
     private static final String CT2_NAME = "TK 2000 / MPF II CT2";
     private static final String CT2_MAGIC = "CTK2";

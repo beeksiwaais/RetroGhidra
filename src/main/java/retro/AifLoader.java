@@ -23,7 +23,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.app.util.opinion.QueryOpinionService;
 import ghidra.app.util.opinion.QueryResult;
@@ -38,7 +37,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for processing Arm Image Format (AIF) files.
  */
-public class AifLoader extends AbstractProgramWrapperLoader {
+public class AifLoader extends RetroProgramWrapperLoader {
 
     private static final String AIF_NAME = "Arm Image Format (AIF)";
     private static final int AIF_HEADER_LEN = 0x40; // 64

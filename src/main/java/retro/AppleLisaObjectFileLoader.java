@@ -24,7 +24,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -38,7 +37,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Apple Lisa object files.
  */
-public class AppleLisaObjectFileLoader extends AbstractProgramWrapperLoader {
+public class AppleLisaObjectFileLoader extends RetroProgramWrapperLoader {
 
     private static final String LISA_NAME = "Apple Lisa Object File";
 

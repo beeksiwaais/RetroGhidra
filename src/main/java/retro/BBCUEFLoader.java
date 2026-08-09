@@ -28,7 +28,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.flatapi.FlatProgramAPI;
 import ghidra.program.model.data.Pointer16DataType;
@@ -44,7 +43,7 @@ import retro.UEF.*;
 /**
  * UEF loader for BBC / Electron
  */
-public class BBCUEFLoader extends AbstractProgramWrapperLoader {
+public class BBCUEFLoader extends RetroProgramWrapperLoader {
 	
     private static final String BBC_UEF_NAME = "BBC Micro / Election (UEF)";
     private static final String BBC_UEF_MAGIC = "UEF File!";

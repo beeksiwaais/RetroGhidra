@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
 import ghidra.program.model.listing.Program;
@@ -32,7 +31,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Sinclair ZX Spectrum Perfect ZX Tape (PZX) tape files.
  */
-public class SpectrumPzxLoader extends AbstractProgramWrapperLoader {
+public class SpectrumPzxLoader extends RetroProgramWrapperLoader {
 
     private static final String PZX_NAME = "Sinclair ZX Spectrum Perfect ZX Tape (PZX)";
     private static final String PZX_MAGIC = "PZXT";

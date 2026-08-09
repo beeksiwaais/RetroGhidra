@@ -22,7 +22,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
 import ghidra.program.model.listing.Program;
@@ -32,7 +31,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for the Spectrum Next .nex format.
  */
-public class SpectrumNextNexLoader extends AbstractProgramWrapperLoader {
+public class SpectrumNextNexLoader extends RetroProgramWrapperLoader {
 
     private static final String NEX_NAME = "Spectrum Next .nex";
     private static final int NEX_HEADER_LEN = 0x200;

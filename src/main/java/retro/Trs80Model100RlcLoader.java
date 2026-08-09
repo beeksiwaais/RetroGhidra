@@ -29,7 +29,6 @@ import ghidra.app.util.OptionUtils;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.framework.model.DomainObject;
 import ghidra.program.model.address.Address;
@@ -47,7 +46,7 @@ import ghidra.util.task.TaskMonitor;
  *
  * https://bitchin100.com/wiki/index.php?title=Relocating_Loader_(RLC)_Format
  */
-public class Trs80Model100RlcLoader extends AbstractProgramWrapperLoader {
+public class Trs80Model100RlcLoader extends RetroProgramWrapperLoader {
 
     private static final String RLC_NAME = "TRS-80 Model 100 RLC";
     private static final int RLC_MIN_HEADER_LINE_LENGTH = 7;    // " 1  0 \n"
@@ -216,11 +215,12 @@ public class Trs80Model100RlcLoader extends AbstractProgramWrapperLoader {
         }
     }
 
-    @Override
-    public List<Option> getDefaultOptions(ByteProvider provider, LoadSpec loadSpec,
-            DomainObject domainObject, boolean isLoadIntoProgram) {
-        List<Option> list =
-            super.getDefaultOptions(provider, loadSpec, domainObject, isLoadIntoProgram);
+	@Override
+	public List<Option> getDefaultOptions(ByteProvider provider, LoadSpec loadSpec,
+			DomainObject domainObject, boolean isLoadIntoProgram, boolean mirrorFsLayout) {
+		List<Option> list =
+			super.getDefaultOptions(provider, loadSpec, domainObject, isLoadIntoProgram,
+				mirrorFsLayout);
 
         // start is the load address, not the entry point
         list.add(new Option(RLC_START_OPTION_NAME, RLC_DEFAULT_START_OPTION));

@@ -24,7 +24,6 @@ import ghidra.app.util.Option;
 import ghidra.app.util.bin.BinaryReader;
 import ghidra.app.util.bin.ByteProvider;
 import ghidra.app.util.importer.MessageLog;
-import ghidra.app.util.opinion.AbstractProgramWrapperLoader;
 import ghidra.app.util.opinion.LoadSpec;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.LanguageCompilerSpecPair;
@@ -38,7 +37,7 @@ import ghidra.util.task.TaskMonitor;
 /**
  * A {@link Loader} for loading Commodore PET, VIC-20, and C64 .PRG program files.
  */
-public class CommodorePrgLoader extends AbstractProgramWrapperLoader {
+public class CommodorePrgLoader extends RetroProgramWrapperLoader {
 
     private static final String PRG_NAME = "Commodore 8-bit program (PRG)";
     private static final String PRG_EXTENSION = ".prg";
